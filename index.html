@@ -1,0 +1,553 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="description" content="LeverageIQ — Don't spend your money. Invest it. Take a loan for what you want, invest your cash, and let returns pay the loan back.">
+<meta property="og:title" content="LeverageIQ — Make Your Money Work">
+<meta property="og:description" content="Smart loan + investment strategy tool. Free. Works globally.">
+<title>LeverageIQ — Make Your Money Work</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Clash+Display:wght@400;500;600;700&family=Satoshi:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #09090f;
+  --surface: #111120;
+  --card: #16162a;
+  --border: #ffffff12;
+  --accent: #6c63ff;
+  --accent2: #00d4aa;
+  --gold: #f5c518;
+  --text: #f0f0ff;
+  --muted: #8888aa;
+  --danger: #ff5566;
+  --r: 16px;
+}
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent;}
+html,body{height:100%;overflow-x:hidden;}
+body{
+  background:var(--bg);color:var(--text);
+  font-family:'Satoshi','Segoe UI',sans-serif;
+  min-height:100vh;
+}
+
+/* ── NOISE OVERLAY ── */
+body::before{
+  content:'';position:fixed;inset:0;
+  background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+  pointer-events:none;z-index:0;opacity:.5;
+}
+
+/* ── NAV ── */
+nav{
+  position:fixed;top:0;left:0;right:0;z-index:100;
+  display:flex;align-items:center;justify-content:space-between;
+  padding:16px 24px;
+  background:rgba(9,9,15,0.85);
+  backdrop-filter:blur(20px);
+  border-bottom:1px solid var(--border);
+}
+.nav-logo{
+  font-family:'Clash Display',sans-serif;
+  font-size:22px;font-weight:700;
+  background:linear-gradient(135deg,var(--accent),var(--accent2));
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;
+  cursor:pointer;
+}
+.nav-links{display:flex;gap:8px;align-items:center;}
+.nav-link{
+  color:var(--muted);font-size:14px;font-weight:500;
+  padding:8px 16px;border-radius:20px;cursor:pointer;
+  transition:.2s;text-decoration:none;border:none;background:none;
+  font-family:inherit;
+}
+.nav-link:hover,.nav-link.active{color:var(--text);background:var(--border);}
+.nav-cta{
+  background:var(--accent);color:#fff;
+  padding:9px 20px;border-radius:20px;font-size:14px;font-weight:600;
+  cursor:pointer;border:none;font-family:inherit;transition:.2s;
+}
+.nav-cta:hover{background:#5a52e0;transform:translateY(-1px);}
+
+/* ── HERO ── */
+.hero{
+  position:relative;z-index:1;
+  min-height:100vh;display:flex;flex-direction:column;
+  align-items:center;justify-content:center;
+  padding:100px 24px 60px;text-align:center;
+  overflow:hidden;
+}
+.hero-glow{
+  position:absolute;
+  width:700px;height:700px;border-radius:50%;
+  background:radial-gradient(circle,rgba(108,99,255,.18) 0%,transparent 65%);
+  top:50%;left:50%;transform:translate(-50%,-55%);
+  pointer-events:none;
+}
+.hero-glow2{
+  position:absolute;
+  width:400px;height:400px;border-radius:50%;
+  background:radial-gradient(circle,rgba(0,212,170,.1) 0%,transparent 65%);
+  bottom:-100px;right:-100px;pointer-events:none;
+}
+.hero-badge{
+  display:inline-flex;align-items:center;gap:6px;
+  background:rgba(108,99,255,.15);border:1px solid rgba(108,99,255,.3);
+  color:#a89fff;font-size:12px;font-weight:600;letter-spacing:.5px;
+  padding:6px 16px;border-radius:20px;margin-bottom:28px;
+  animation:fadeDown .6s ease both;
+}
+.hero-badge .dot{width:6px;height:6px;border-radius:50%;background:var(--accent2);animation:pulse 2s infinite;}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.3}}
+
+h1.hero-title{
+  font-family:'Clash Display',sans-serif;
+  font-size:clamp(38px,7vw,80px);font-weight:700;
+  line-height:1.05;letter-spacing:-2px;
+  margin-bottom:24px;
+  animation:fadeDown .6s .1s ease both;
+}
+h1.hero-title .grad{
+  background:linear-gradient(135deg,var(--accent) 0%,var(--accent2) 100%);
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;
+}
+h1.hero-title .strike{
+  position:relative;color:var(--muted);
+}
+h1.hero-title .strike::after{
+  content:'';position:absolute;left:0;right:0;top:52%;
+  height:3px;background:var(--danger);border-radius:2px;
+  transform:rotate(-2deg);
+}
+
+.hero-sub{
+  max-width:520px;color:var(--muted);font-size:18px;line-height:1.7;
+  margin-bottom:40px;animation:fadeDown .6s .2s ease both;
+}
+
+.hero-btns{
+  display:flex;gap:12px;flex-wrap:wrap;justify-content:center;
+  animation:fadeDown .6s .3s ease both;
+}
+.btn-primary{
+  background:linear-gradient(135deg,var(--accent),#5a52e0);
+  color:#fff;padding:16px 36px;border-radius:50px;
+  font-size:17px;font-weight:700;cursor:pointer;border:none;
+  font-family:inherit;transition:.2s;
+  box-shadow:0 8px 32px rgba(108,99,255,.4);
+}
+.btn-primary:hover{transform:translateY(-2px);box-shadow:0 12px 40px rgba(108,99,255,.5);}
+.btn-ghost{
+  background:transparent;color:var(--text);
+  padding:16px 32px;border-radius:50px;
+  font-size:17px;font-weight:600;cursor:pointer;
+  border:1px solid var(--border);font-family:inherit;transition:.2s;
+}
+.btn-ghost:hover{background:var(--border);}
+
+/* ── STATS ROW ── */
+.stats{
+  position:relative;z-index:1;
+  display:flex;justify-content:center;gap:0;
+  flex-wrap:wrap;
+  border-top:1px solid var(--border);
+  border-bottom:1px solid var(--border);
+  background:rgba(255,255,255,.02);
+  margin:0;padding:40px 24px;
+}
+.stat{
+  text-align:center;padding:0 48px;
+  border-right:1px solid var(--border);
+}
+.stat:last-child{border-right:none;}
+.stat .val{font-family:'Clash Display',sans-serif;font-size:36px;font-weight:700;color:var(--accent2);}
+.stat .lbl{color:var(--muted);font-size:13px;margin-top:4px;font-weight:500;}
+
+/* ── HOW IT WORKS ── */
+.section{
+  position:relative;z-index:1;
+  max-width:1000px;margin:0 auto;padding:80px 24px;
+}
+.section-label{
+  font-size:12px;font-weight:700;letter-spacing:3px;
+  color:var(--accent);text-transform:uppercase;margin-bottom:16px;
+}
+.section-title{
+  font-family:'Clash Display',sans-serif;
+  font-size:clamp(28px,4vw,44px);font-weight:700;
+  letter-spacing:-1px;margin-bottom:16px;
+}
+.section-sub{color:var(--muted);font-size:16px;line-height:1.7;max-width:540px;margin-bottom:48px;}
+
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;}
+@media(max-width:640px){.steps{grid-template-columns:1fr;}}
+.step-card{
+  background:var(--card);border:1px solid var(--border);
+  border-radius:20px;padding:28px;
+  transition:.3s;position:relative;overflow:hidden;
+}
+.step-card::before{
+  content:'';position:absolute;top:0;left:0;right:0;height:2px;
+  background:linear-gradient(90deg,var(--accent),var(--accent2));
+  opacity:0;transition:.3s;
+}
+.step-card:hover::before{opacity:1;}
+.step-card:hover{border-color:rgba(108,99,255,.3);transform:translateY(-4px);}
+.step-num{
+  width:40px;height:40px;border-radius:12px;
+  background:rgba(108,99,255,.15);
+  display:flex;align-items:center;justify-content:center;
+  font-family:'Clash Display',sans-serif;font-size:18px;font-weight:700;
+  color:var(--accent);margin-bottom:16px;
+}
+.step-card h3{font-size:18px;font-weight:700;margin-bottom:8px;}
+.step-card p{color:var(--muted);font-size:14px;line-height:1.7;}
+
+/* ── WHY SECTION ── */
+.why-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:16px;}
+@media(max-width:640px){.why-grid{grid-template-columns:1fr;}}
+.why-card{
+  background:var(--card);border:1px solid var(--border);
+  border-radius:16px;padding:24px;display:flex;gap:16px;
+}
+.why-icon{font-size:28px;flex-shrink:0;}
+.why-card h4{font-size:15px;font-weight:700;margin-bottom:4px;}
+.why-card p{color:var(--muted);font-size:13px;line-height:1.6;}
+
+/* ── CTA SECTION ── */
+.cta-section{
+  position:relative;z-index:1;
+  text-align:center;padding:80px 24px 120px;
+  background:linear-gradient(180deg,transparent,rgba(108,99,255,.05));
+}
+.cta-section h2{
+  font-family:'Clash Display',sans-serif;
+  font-size:clamp(28px,4vw,48px);font-weight:700;
+  letter-spacing:-1px;margin-bottom:16px;
+}
+.cta-section p{color:var(--muted);font-size:16px;margin-bottom:32px;}
+
+/* ── FOOTER ── */
+footer{
+  position:relative;z-index:1;
+  border-top:1px solid var(--border);
+  padding:32px 24px;
+  display:flex;align-items:center;justify-content:space-between;
+  flex-wrap:wrap;gap:16px;
+}
+.footer-logo{
+  font-family:'Clash Display',sans-serif;font-size:18px;font-weight:700;
+  background:linear-gradient(135deg,var(--accent),var(--accent2));
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;
+}
+.footer-links{display:flex;gap:20px;}
+.footer-links a{color:var(--muted);font-size:13px;text-decoration:none;transition:.2s;}
+.footer-links a:hover{color:var(--text);}
+.footer-copy{color:var(--muted);font-size:12px;width:100%;text-align:center;}
+
+/* ── HISTORY PAGE ── */
+#history-page{display:none;min-height:100vh;padding:90px 24px 80px;}
+#history-page.active{display:block;}
+
+.page-header{
+  max-width:700px;margin:0 auto 32px;
+}
+.page-header h2{
+  font-family:'Clash Display',sans-serif;
+  font-size:32px;font-weight:700;letter-spacing:-1px;margin-bottom:8px;
+}
+.page-header p{color:var(--muted);font-size:15px;}
+
+.history-list{max-width:700px;margin:0 auto;display:flex;flex-direction:column;gap:12px;}
+.hist-card{
+  background:var(--card);border:1px solid var(--border);
+  border-radius:16px;padding:20px 24px;
+  display:flex;align-items:center;justify-content:space-between;gap:16px;
+  cursor:pointer;transition:.2s;
+}
+.hist-card:hover{border-color:rgba(108,99,255,.4);transform:translateX(4px);}
+.hc-left .hc-item{font-size:16px;font-weight:700;margin-bottom:4px;}
+.hc-left .hc-date{font-size:12px;color:var(--muted);}
+.hc-right{text-align:right;}
+.hc-right .hc-amt{font-size:20px;font-weight:700;color:var(--accent2);}
+.hc-verdict{font-size:11px;font-weight:700;margin-top:4px;padding:3px 10px;border-radius:20px;display:inline-block;}
+.hc-verdict.smart{background:rgba(0,212,170,.15);color:var(--accent2);}
+.hc-verdict.caution{background:rgba(245,197,24,.15);color:var(--gold);}
+.hc-verdict.risky{background:rgba(255,85,102,.15);color:var(--danger);}
+.hist-del{background:none;border:none;color:var(--muted);cursor:pointer;font-size:18px;padding:4px 8px;border-radius:8px;transition:.2s;}
+.hist-del:hover{color:var(--danger);background:rgba(255,85,102,.1);}
+
+.empty-hist{
+  text-align:center;padding:80px 24px;color:var(--muted);
+  max-width:400px;margin:0 auto;
+}
+.empty-hist .ei{font-size:56px;margin-bottom:16px;}
+.empty-hist p{font-size:15px;line-height:1.6;}
+
+/* ── ANIMATIONS ── */
+@keyframes fadeDown{from{opacity:0;transform:translateY(-16px)}to{opacity:1;transform:translateY(0)}}
+@keyframes fadeUp{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
+
+.fade-up{opacity:0;transform:translateY(30px);transition:.6s ease;}
+.fade-up.visible{opacity:1;transform:translateY(0);}
+
+/* ── MOBILE NAV ── */
+.mob-nav{
+  display:none;position:fixed;bottom:0;left:0;right:0;
+  background:rgba(9,9,15,.95);backdrop-filter:blur(20px);
+  border-top:1px solid var(--border);z-index:100;
+  padding:8px 0 max(8px,env(safe-area-inset-bottom));
+}
+@media(max-width:640px){
+  .mob-nav{display:flex;}
+  .nav-links{display:none;}
+  .nav-cta{display:none;}
+  body{padding-bottom:70px;}
+}
+.mob-btn{
+  flex:1;display:flex;flex-direction:column;align-items:center;gap:3px;
+  background:none;border:none;color:var(--muted);cursor:pointer;
+  font-family:inherit;font-size:10px;font-weight:600;padding:8px 4px;
+  transition:.2s;
+}
+.mob-btn .mbi{font-size:22px;}
+.mob-btn.active,.mob-btn:hover{color:var(--accent);}
+
+@media(max-width:480px){
+  .stat{padding:0 24px;}
+  .stat .val{font-size:28px;}
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo" onclick="showPage('home')">LeverageIQ</div>
+  <div class="nav-links">
+    <button class="nav-link active" onclick="showPage('home')">Home</button>
+    <button class="nav-link" onclick="showPage('history')">History</button>
+    <a class="nav-link" href="#how">How it works</a>
+    <a class="nav-link" href="#why">Why</a>
+  </div>
+  <button class="nav-cta" onclick="startWizard()">Start Now →</button>
+</nav>
+
+<!-- HOME PAGE -->
+<div id="home-page">
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-glow"></div>
+    <div class="hero-glow2"></div>
+
+    <div class="hero-badge">
+      <span class="dot"></span>
+      Free · Works in 150+ Countries · No Sign-up
+    </div>
+
+    <h1 class="hero-title">
+      Stop <span class="strike">spending</span><br>
+      your money.<br>
+      <span class="grad">Make it work.</span>
+    </h1>
+
+    <p class="hero-sub">
+      Want something big? Don't drain your savings. Take a loan, invest your cash, and let the returns pay it back. We'll plan the whole strategy for you — in 60 seconds.
+    </p>
+
+    <div class="hero-btns">
+      <button class="btn-primary" onclick="startWizard()">⚡ Start Now — It's Free</button>
+      <button class="btn-ghost" onclick="showPage('history')">📋 My History</button>
+    </div>
+  </section>
+
+  <!-- STATS -->
+  <div class="stats">
+    <div class="stat"><div class="val">150+</div><div class="lbl">Currencies Supported</div></div>
+    <div class="stat"><div class="val">60s</div><div class="lbl">To Get Your Strategy</div></div>
+    <div class="stat"><div class="val">100%</div><div class="lbl">Free, No Sign-up</div></div>
+    <div class="stat"><div class="val">AI</div><div class="lbl">Powered Analysis</div></div>
+  </div>
+
+  <!-- HOW IT WORKS -->
+  <div class="section" id="how">
+    <div class="fade-up">
+      <div class="section-label">How it works</div>
+      <h2 class="section-title">Three simple steps</h2>
+      <p class="section-sub">Answer a few questions, and our AI builds a complete loan + investment strategy tailored to you.</p>
+    </div>
+    <div class="steps fade-up">
+      <div class="step-card">
+        <div class="step-num">1</div>
+        <h3>Tell us what you want</h3>
+        <p>Enter what you want to buy and how much cash you have. Takes 30 seconds with our one-question-at-a-time flow.</p>
+      </div>
+      <div class="step-card">
+        <div class="step-num">2</div>
+        <h3>AI builds your strategy</h3>
+        <p>Our AI finds the best loan option and investment vehicle so your money earns returns that cover the EMI.</p>
+      </div>
+      <div class="step-card">
+        <div class="step-num">3</div>
+        <h3>See if you come out ahead</h3>
+        <p>Get a clear number — how much your investment earns vs how much the loan costs. Know before you decide.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- WHY -->
+  <div class="section" id="why" style="padding-top:0">
+    <div class="fade-up">
+      <div class="section-label">Why LeverageIQ</div>
+      <h2 class="section-title">Smart people don't just save.<br>They leverage.</h2>
+    </div>
+    <div class="why-grid fade-up">
+      <div class="why-card">
+        <div class="why-icon">🌍</div>
+        <div>
+          <h4>Works Everywhere</h4>
+          <p>Automatically detects your country and currency. Works for USD, EUR, GBP, INR, AED and 150+ more.</p>
+        </div>
+      </div>
+      <div class="why-card">
+        <div class="why-icon">🤖</div>
+        <div>
+          <h4>Real AI, Not Templates</h4>
+          <p>Claude AI analyses your specific situation and gives a personalised strategy — not generic advice.</p>
+        </div>
+      </div>
+      <div class="why-card">
+        <div class="why-icon">📊</div>
+        <div>
+          <h4>Built-in EMI Calculator</h4>
+          <p>See exactly what your monthly EMI will be, total interest paid, and how investments compare.</p>
+        </div>
+      </div>
+      <div class="why-card">
+        <div class="why-icon">🔒</div>
+        <div>
+          <h4>Private & No Sign-up</h4>
+          <p>Nothing is stored on our servers. Your history stays on your device only. Completely anonymous.</p>
+        </div>
+      </div>
+      <div class="why-card">
+        <div class="why-icon">⚡</div>
+        <div>
+          <h4>One Question at a Time</h4>
+          <p>No overwhelming forms. Each question slides in beautifully, one at a time, with smart suggestions.</p>
+        </div>
+      </div>
+      <div class="why-card">
+        <div class="why-icon">💾</div>
+        <div>
+          <h4>Save & Compare</h4>
+          <p>Every analysis is saved to your History. Compare strategies for different purchases side by side.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- CTA -->
+  <div class="cta-section fade-up">
+    <h2>Ready to make your money work?</h2>
+    <p>Free, instant, no account needed. Start in 10 seconds.</p>
+    <button class="btn-primary" onclick="startWizard()">⚡ Get My Strategy Now</button>
+  </div>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-logo">LeverageIQ</div>
+    <div class="footer-links">
+      <a href="#how">How it works</a>
+      <a href="#why">Why</a>
+      <button onclick="showPage('history')" style="background:none;border:none;color:var(--muted);font-size:13px;cursor:pointer;font-family:inherit;transition:.2s;" onmouseover="this.style.color='#f0f0ff'" onmouseout="this.style.color=''">History</button>
+    </div>
+    <div class="footer-copy">© 2025 LeverageIQ · AI-generated advice for educational purposes only · Not financial advice</div>
+  </footer>
+</div>
+
+<!-- HISTORY PAGE -->
+<div id="history-page">
+  <div class="page-header">
+    <h2>📋 Your History</h2>
+    <p>All your past analyses, saved on this device.</p>
+  </div>
+  <div class="history-list" id="historyList"></div>
+</div>
+
+<!-- MOBILE NAV -->
+<div class="mob-nav">
+  <button class="mob-btn active" id="mbn-home" onclick="showPage('home')">
+    <span class="mbi">🏠</span>Home
+  </button>
+  <button class="mob-btn" id="mbn-start" onclick="startWizard()">
+    <span class="mbi">⚡</span>Start
+  </button>
+  <button class="mob-btn" id="mbn-history" onclick="showPage('history')">
+    <span class="mbi">📋</span>History
+  </button>
+</div>
+
+<script>
+// ── PAGE ROUTING ──
+function showPage(p) {
+  document.getElementById('home-page').style.display = p==='home' ? 'block' : 'none';
+  document.getElementById('history-page').style.display = p==='history' ? 'block' : 'none';
+  document.querySelectorAll('.nav-link').forEach(b => b.classList.remove('active'));
+  document.querySelectorAll('.mob-btn').forEach(b => b.classList.remove('active'));
+  if (p==='home') { document.querySelectorAll('.nav-link')[0].classList.add('active'); document.getElementById('mbn-home').classList.add('active'); }
+  if (p==='history') { renderHistory(); document.getElementById('mbn-history').classList.add('active'); }
+  window.scrollTo(0,0);
+}
+
+function startWizard() {
+  window.location.href = 'wizard.html';
+}
+
+// ── SCROLL ANIMATIONS ──
+const obs = new IntersectionObserver(entries => {
+  entries.forEach(e => { if(e.isIntersecting) e.target.classList.add('visible'); });
+}, { threshold: 0.1 });
+document.querySelectorAll('.fade-up').forEach(el => obs.observe(el));
+
+// ── HISTORY ──
+function renderHistory() {
+  const data = JSON.parse(localStorage.getItem('liq_v2') || '[]');
+  const el = document.getElementById('historyList');
+  if (!data.length) {
+    el.innerHTML = `<div class="empty-hist"><div class="ei">📭</div><p>No analyses yet.<br>Hit <strong>Start Now</strong> to create your first strategy.</p></div>`;
+    return;
+  }
+  el.innerHTML = data.map(h => `
+    <div class="hist-card" onclick="openResult('${h.id}')">
+      <div class="hc-left">
+        <div class="hc-item">${h.item}</div>
+        <div class="hc-date">${h.date} · ${h.symbol}${Number(h.price).toLocaleString()}</div>
+      </div>
+      <div style="display:flex;align-items:center;gap:12px">
+        <div class="hc-right">
+          <div class="hc-amt">${h.symbol}${Number(h.price).toLocaleString()}</div>
+          <div class="hc-verdict ${h.verdict}">${h.verdict==='smart'?'✅ Smart Move':h.verdict==='caution'?'⚡ Proceed Carefully':'⚠️ Be Careful'}</div>
+        </div>
+        <button class="hist-del" onclick="event.stopPropagation();delHistory('${h.id}')">🗑</button>
+      </div>
+    </div>
+  `).join('');
+}
+
+function openResult(id) {
+  window.location.href = `result.html?id=${id}`;
+}
+
+function delHistory(id) {
+  const data = JSON.parse(localStorage.getItem('liq_v2') || '[]');
+  localStorage.setItem('liq_v2', JSON.stringify(data.filter(x=>x.id!=id)));
+  renderHistory();
+}
+
+// Init
+showPage('home');
+</script>
+</body>
+</html>
